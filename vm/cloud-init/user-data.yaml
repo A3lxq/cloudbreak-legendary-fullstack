@@ -1,0 +1,48 @@
+#cloud-config
+# First-boot configuration for the "cloudbreak-legendary-fullstack" CTF
+# VM (Cloudbreak Pipeline series, the game's finale). Native build --
+# no Docker, matching the Dockerfile's own package list exactly
+# (including man-db/manpages for the box's own 'man' GTFOBins pager
+# escape -- the official Ubuntu cloud image does NOT exclude man pages
+# at install time the way debian:12-slim does, so there is no
+# equivalent of the Docker build's `rm /etc/dpkg/dpkg.cfg.d/docker`
+# step needed here). This file only establishes accounts, packages,
+# and SSH policy; vm/scripts/remote-provision.sh (run over SSH)
+# deploys the actual challenge.
+
+hostname: cb-legendary-fullstack
+manage_etc_hosts: true
+
+users:
+  - name: ctfbuilder
+    gecos: "CTF build/maintenance account (instructor-only, key-based)"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHDWZOjX62VMIbyJwSnqyXlHmIU/XzBAH1aeaN1LnEiB ctf-instructor-build-key"
+
+chpasswd:
+  expire: false
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - nginx-light
+  - git
+  - openssh-server
+  - sudo
+  - man-db
+  - manpages
+  - less
+  - python3
+  - python3-venv
+  - python3-pip
+  - sshpass
+
+runcmd:
+  - [bash, -c, "echo 'cloud-init base config applied' > /var/log/ctf-cloudinit.log"]
