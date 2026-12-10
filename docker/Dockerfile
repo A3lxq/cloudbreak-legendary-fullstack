@@ -29,6 +29,8 @@ COPY docker/templates/ /opt/templates/
 COPY docker/nginx-default.conf /etc/nginx/sites-available/default
 COPY docker/generate_flags.py /opt/app/generate_flags.py
 COPY docker/app.py /opt/app/app.py
+COPY docker/app-templates/ /opt/app/templates/
+COPY docker/app-static/ /opt/app/static/
 COPY docker/vault.py /opt/app/vault.py
 COPY docker/entrypoint.sh /opt/entrypoint.sh
 RUN chmod +x /opt/entrypoint.sh

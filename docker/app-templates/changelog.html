@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Changelog{% endblock %}
+{% block content %}
+  <h1>Deploy notes</h1>
+  <div class="card">
+    <ul class="deploy-notes">
+      <li><span class="date">2026-11-01</span>migrated the deploy pipeline off the old static-site
+      repo. Hope nobody left anything behind in it.
+      <!-- {{ flag2 }} --></li>
+      <li><span class="date">2026-11-14</span>rolled the vendor-invoice preview fetcher out to
+      prod.</li>
+    </ul>
+  </div>
+{% endblock %}

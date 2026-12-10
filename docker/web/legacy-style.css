@@ -1,0 +1,53 @@
+/* Nimbus Freight -- legacy static site, last touched well before the
+   migration to the new internal platform. Deliberately dated: this is
+   NOT the current Nimbus Freight house style (see the new platform's
+   own look instead) -- the whole point is that nobody has touched this
+   page's design since long before it was decommissioned. */
+body {
+  margin: 0;
+  padding: 24px;
+  background: #e8e8e8;
+  color: #222222;
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 13px;
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #999999;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+.titlebar {
+  background: #3c5a78;
+  background: linear-gradient(to bottom, #4a6d8f, #30475f);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-weight: bold;
+  font-size: 15px;
+  border-bottom: 2px solid #203346;
+}
+.content { padding: 18px 20px; }
+h1 {
+  font-size: 18px;
+  color: #30475f;
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 6px;
+}
+a { color: #0000cc; }
+a:visited { color: #551a8b; }
+.notice {
+  background: #fff6d5;
+  border: 1px solid #d8c272;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-weight: bold;
+  color: #6b5600;
+}
+.footer {
+  color: #777777;
+  font-size: 11px;
+  margin-top: 20px;
+  border-top: 1px solid #cccccc;
+  padding-top: 8px;
+}

@@ -10,13 +10,13 @@ cloudbreak-intermediate-metadata).
 """
 import os
 import requests
-from flask import Flask, request, Response
+from flask import Flask, request, Response, render_template
 
 from generate_flags import flag_for
 
 SECRET = os.environ["CTF_SECRET"]
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="templates", static_folder="static")
 
 
 def flag(n):
@@ -25,39 +25,17 @@ def flag(n):
 
 @app.route("/")
 def index():
-    return """<!DOCTYPE html><html><head><title>Nimbus Freight -- Fullstack</title></head>
-    <body>
-    <h1>Nimbus Freight Logistics -- Internal Platform</h1>
-    <p>See <a href="/docs">API docs</a> or the <a href="/changelog">changelog</a>.</p>
-    </body></html>"""
+    return render_template("index.html")
 
 
 @app.route("/docs")
 def docs():
-    return f"""<!DOCTYPE html><html><head><title>Docs</title></head>
-    <body>
-    <!-- {flag(1)} -->
-    <h1>Internal Platform API</h1>
-    <ul>
-      <li><code>GET /fetch?url=...</code> -- server-side fetch, used by the
-      vendor-invoice preview feature</li>
-    </ul>
-    </body></html>"""
+    return render_template("docs.html", flag1=flag(1))
 
 
 @app.route("/changelog")
 def changelog():
-    return f"""<!DOCTYPE html><html><head><title>Changelog</title></head>
-    <body>
-    <h1>Deploy notes</h1>
-    <ul>
-      <li>2026-11-01: migrated the deploy pipeline off the old static-site
-      repo. Hope nobody left anything behind in it.</li>
-      <!-- {flag(2)} -->
-      <li>2026-11-14: rolled the vendor-invoice preview fetcher out to
-      prod.</li>
-    </ul>
-    </body></html>"""
+    return render_template("changelog.html", flag2=flag(2))
 
 
 @app.route("/fetch")

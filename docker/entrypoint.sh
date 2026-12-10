@@ -13,7 +13,7 @@ echo "[*] Initializing Nimbus Freight fullstack deployment..."
 
 # --- Flag substitution, before anything gets committed to git ----------
 mkdir -p /tmp/site
-cp /opt/web/index.html /opt/web/status.html /opt/web/robots.txt /tmp/site/
+cp /opt/web/index.html /opt/web/status.html /opt/web/robots.txt /opt/web/legacy-style.css /tmp/site/
 cp /opt/templates/secrets.yml /tmp/site/secrets.yml.staged
 
 sed -i "s/FLAG3_PLACEHOLDER/$(flag 3)/" /tmp/site/robots.txt
@@ -32,7 +32,7 @@ rm -rf /var/www/legacy
 mkdir -p /var/www/legacy
 cd /var/www/legacy
 git init -q -b main
-cp /tmp/site/index.html /tmp/site/status.html /tmp/site/robots.txt .
+cp /tmp/site/index.html /tmp/site/status.html /tmp/site/robots.txt /tmp/site/legacy-style.css .
 cp /tmp/site/secrets.yml.staged secrets.yml
 git add -A
 git commit -q -m "Initial legacy static site + deploy secrets"
