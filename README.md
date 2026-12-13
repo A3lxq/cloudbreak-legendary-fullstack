@@ -31,6 +31,11 @@ install time by default (`/etc/dpkg/dpkg.cfg.d/docker`), so that
 exclusion has to be removed before installing `man-db`/`manpages` or
 there's nothing for the exploit to open at all.
 
+> "I didn't find four new bugs here. I found the same three bugs,
+> still unfixed, stitched to a fourth system nobody remembered
+> existed." — Dana Okafor's note on Ticket 6; see
+> [`STORY.md`](STORY.md) for the full case file.
+
 ## Running it
 
 This box is built and provisioned per-team by
@@ -50,3 +55,7 @@ docker run -d \
     -p 22:22 -p 80:80 -p 5000:5000 \
     ctf-boxes/cloudbreak-legendary-fullstack:latest
 ```
+
+## More
+
+- [`STORY.md`](STORY.md) — the in-universe case file
