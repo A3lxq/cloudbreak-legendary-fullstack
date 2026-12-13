@@ -2,7 +2,7 @@
 
 ![banner](banner.jpeg)
 
-**Difficulty: Legendary tier.** The seventh box of **Cloudbreak
+**Difficulty: Legendary tier.** The sixth box of **Cloudbreak
 Pipeline**, a new 8-tier red-team game -- a separate ladder from
 [The Halcyon Protocol](https://github.com/A3lxq?tab=repositories&q=synnefo-)
 series, synthesizing the whole game's cloud-native arc into one final
